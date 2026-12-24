@@ -1,0 +1,55 @@
+- type: !PartialOnly entity
+  id: GrenadeFoamDart
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120
+
+- type: !PartialOnly entity
+  id: GrenadeIncendiary
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 900
+
+- type: !PartialOnly entity
+  id: GrenadeShrapnel
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 900
+
+- type: !PartialOnly entity
+  id: GrenadeDummy
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120
+
+- type: !PartialOnly entity
+  id: SmokeGrenade
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120
+
+- type: !PartialOnly entity
+  id: AirGrenade
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120
+
+- type: !PartialOnly entity
+  id: ImpactGrenadeBase
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 900

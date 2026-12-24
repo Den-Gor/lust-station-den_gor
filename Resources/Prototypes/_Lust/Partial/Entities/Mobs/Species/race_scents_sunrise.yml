@@ -1,0 +1,63 @@
+- type: !PartialOnly entity
+  id: MobTajaranDummy
+  components:
+  - type: Smell
+  - type: Scent
+    personalScentProfile: LustTajaran
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobFelinidDummy
+  components:
+  - type: Scent
+    personalScentProfile: LustFelinid
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobSwineDummy
+  components:
+  - type: Scent
+    personalScentProfile: LustSwine
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobAbductorDummy
+  components:
+  - type: Scent
+    personalScentProfile: LustAbductor
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobDemonDummy
+  components:
+  - type: Scent
+    personalScentProfile: LustDemon
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobMiliraDummy
+  components:
+  - type: Scent
+    personalScentProfile: LustMilira
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobResomiDummy
+  components:
+  - type: Scent
+    personalScentProfile: LustResomi
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobPredatorDummy
+  components:
+  - type: Scent
+    personalScentProfile: LustPredator
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobXenoDummy
+  components:
+  - type: Scent
+    personalScentProfile: LustHumanoidXeno
+  - type: ScentOnAttacked
