@@ -1,0 +1,23 @@
+- type: !PartialOnly entity
+  id: FirecrackerBundle
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120
+
+- type: !PartialOnly entity
+  id: Firecracker
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120
+
+- type: !PartialOnly entity
+  id: FirecrackerBox
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120

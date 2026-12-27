@@ -1,0 +1,78 @@
+- type: !PartialOnly entity
+  id: MobHuman
+  components:
+  - type: Scent
+    personalScentProfile: LustHuman
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobVulpkanin
+  components:
+  - type: Scent
+    personalScentProfile: LustVulpkanin
+  - type: Smell
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobArachnid
+  components:
+  - type: Scent
+    personalScentProfile: LustArachnid
+  - type: Smell
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobVox
+  components:
+  - type: Scent
+    personalScentProfile: LustVox
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobSlimePerson
+  components:
+  - type: Scent
+    personalScentProfile: LustSlime
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobSkeletonPerson
+  components:
+  - type: Scent
+    personalScentProfile: LustSkeleton
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobReptilian
+  components:
+  - type: Scent
+    personalScentProfile: LustReptilian
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobMoth
+  components:
+  - type: Scent
+    personalScentProfile: LustMoth
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobGingerbread
+  components:
+  - type: Scent
+    personalScentProfile: LustGingerbread
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobDwarf
+  components:
+  - type: Scent
+    personalScentProfile: LustDwarf
+  - type: ScentOnAttacked
+
+- type: !PartialOnly entity
+  id: MobDiona
+  components:
+  - type: Scent
+    personalScentProfile: LustDiona
+  - type: ScentOnAttacked

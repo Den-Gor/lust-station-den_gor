@@ -122,12 +122,6 @@
   - type: Tag
     tags:
     - HandGrenadeAmmo #Sunrise-End
-  # Lust edit start
-  - type: ScentEmitter
-    spot: AnySlot
-    scent: LustGunpowder
-    duration: 900
-  # Lust edit end
 
 - type: entity
   parent: [FragileGrenadeBase, ProjectileGrenadeBase, BaseSyndicateContraband]
@@ -167,9 +161,4 @@
   - type: Tag
     tags:
     - HandGrenadeAmmo #Sunrise-End
-  # Lust edit start
-  - type: ScentEmitter
-    spot: AnySlot
-    scent: LustGunpowder
-    duration: 900
-  # Lust edit end
+

@@ -104,8 +104,6 @@
   - type: Perishable
   - type: FootprintEmitter
   #Lust start
-  - type: Scent
-    personalScentProfile: LustDemon
   - type: TypingIndicator
     proto: demon
   #Lust end
