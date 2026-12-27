@@ -179,7 +179,7 @@ public sealed partial class SmellSystem : EntitySystem
         foreach (ProtoId<ScentPrototype> scentId in target.Comp.BaseScents)
         {
             ScentPrototype scent = _prototypes.Index<ScentPrototype>(scentId);
-            staticNotes.Add(GetScentDescription(scent));
+            staticNotes.Add(GetScentDescription(scent, playerColor: GetPlayerScentColor(target)));
         }
 
         ScentSignature? signature = GetPersonalSignature(target);
@@ -461,13 +461,96 @@ public sealed partial class SmellSystem : EntitySystem
     /// <summary>
     /// Returns the localized scent description, wrapped in bold if the scent prototype
     /// has the Fat flag set (an accenting/pungent smell).
+    /// Now supports per-player gradient coloring based on the player's unique hue.
     /// </summary>
-    private string GetScentDescription(ScentPrototype scent, LocId? descriptionOverride = null)
+    private string GetScentDescription(ScentPrototype scent, LocId? descriptionOverride = null, Color? playerColor = null)
     {
         var text = _loc.GetString(descriptionOverride ?? scent.Description);
-        if (scent.Color is { } color)
-            text = $"[color={color.ToHex()}]{text}[/color]";
+
+        // Если задан явный цвет из прототипа — используем его единым цветом
+        if (scent.Color is { } overrideColor)
+        {
+            text = $"[color={overrideColor.ToHex()}]{text}[/color]";
+        }
+        // Иначе — используем цвет игрока с градиентом по буквам
+        else if (playerColor is { } baseColor)
+        {
+            // Генерируем per-character цвета: каждый следующий символ легче предыдущего
+            var result = "";
+            for (int i = 0; i < text.Length; i++)
+            {
+                // ratio от 0 (первая буква) до 1 (последняя)
+                var ratio = (float)i / Math.Max(1, text.Length - 1);
+                // Слегка раз lighten цвет: 20% вариации от самого светлого к самому темному
+                var variedColor = AdjustPlayerColorBrightness(baseColor, ratio * 0.2f);
+                result += $"[color={variedColor.ToHex()}]{text[i]}";
+            }
+            text = result;
+        }
+        // Fallback: если цвета нет совсем — без тегов
+        else
+        {
+            // nothing — plain text
+        }
+
         return scent.Fat ? $"[bold]{text}[/bold]" : text;
+    }
+
+    /// <summary>
+    /// Adjusts the brightness of a color based on a ratio (0 = original, 0.2 = 20% lighter).
+    /// Uses a simple linear interpolation towards white for subtle variation.
+    /// </summary>
+    private Color AdjustPlayerColorBrightness(Color baseColor, float ratio)
+    {
+        // Интерполируем между исходным цветом и белым (для мягкого эффекта)
+        var r = baseColor.R + (255 - baseColor.R) * ratio;
+        var g = baseColor.G + (255 - baseColor.G) * ratio;
+        var b = baseColor.B + (255 - baseColor.B) * ratio;
+        return new Color(r, g, b);
+    }
+
+    /// <summary>
+    /// Gets the player's unique scent color hue based on their entity ID.
+    /// Uses a deterministic hash so the same player always gets the same hue.
+    /// Returns a muted, earth-tone color suitable for per-character gradient coloring.
+    /// </summary>
+    private Color GetPlayerScentColor(Entity<ScentComponent> target)
+    {
+        var ownerUid = target.Owner;
+        // Получаем хеш от UID владельца запаха для детерминированного цвета
+        var hash = ownerUid.GetHashCode();
+        // Берем модуль от 0 до 360 для Hue, чтобы цвета были разными, но земельными
+        var hue = Math.Abs(hash % 360) / 360f;
+        // Low saturation (0.3) и medium lightness (0.5) для "землистых" оттенков
+        // Это гарантирует, что цвета не будут кричащими, но будут различаться
+        return HslToColor(hue, 0.3f, 0.5f);
+    }
+
+    /// <summary>
+    /// Converts HSL (Hue, Saturation, Lightness) values to RGB Color.
+    /// Hue: 0-360, Saturation/Lightness: 0-1
+    /// </summary>
+    private Color HslToColor(float hue, float saturation, float lightness)
+    {
+        // Standard HSL to RGB conversion
+        var c = (1 - MathF.Abs(2 * lightness - 1)) * saturation;
+        var x = c * (1 - MathF.Abs((hue / 60) % 2 - 1));
+        var m = lightness - c / 2;
+        var rgb = (int)hue switch
+        {
+            >= 0 and < 60 => (c, x, 0),
+            >= 60 and < 120 => (x, c, 0),
+            >= 120 and < 180 => (0, c, x),
+            >= 180 and < 240 => (0, x, c),
+            >= 240 and < 300 => (x, 0, c),
+            >= 300 and <= 360 => (c, 0, x),
+            _ => (0, 0, 0)
+        };
+        return new Color(
+            rgb.r + m * 255,
+            rgb.g + m * 255,
+            rgb.b + m * 255
+        );
     }
 
     /// <summary>
