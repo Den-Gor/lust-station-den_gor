@@ -33,4 +33,7 @@ public static class ScentIds
 
     /// <summary>Scent left by an orgasm on both participants.</summary>
     public static readonly ProtoId<ScentPrototype> Orgasm = "LustOrgasm";
+
+    /// <summary> Запах горелого  пороха после выстрела.</summary>
+    public static readonly ProtoId<ScentPrototype> Gunshot = "LustGunshot";
 }
