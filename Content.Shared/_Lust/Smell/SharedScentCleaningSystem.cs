@@ -10,17 +10,12 @@ namespace Content.Shared._Lust.Smell;
 /// </summary>
 public sealed partial class SharedScentCleaningSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ScentCleaningComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
-    }
 
     /// <summary>
     /// Right-click with soap in hand: show the "wash scents" verb, but only
     /// if the target is a scent bearer (has ScentComponent).
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnUtilityVerb(Entity<ScentCleaningComponent> cleaner, ref GetVerbsEvent<UtilityVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess)

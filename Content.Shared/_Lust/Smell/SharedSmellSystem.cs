@@ -9,17 +9,12 @@ namespace Content.Shared._Lust.Smell;
 /// </summary>
 public sealed partial class SharedSmellSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ScentComponent, GetVerbsEvent<InteractionVerb>>(OnGetInteractionVerbs);
-    }
 
     /// <summary>
     /// Adds the "smell" verb to a target with ScentComponent if the smeller is
     /// itself capable of smelling (has SmellComponent) and passes access/interaction checks.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnGetInteractionVerbs(
         Entity<ScentComponent> target,
         ref GetVerbsEvent<InteractionVerb> args)
