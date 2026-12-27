@@ -24,13 +24,8 @@ public sealed partial class ScentCleaningSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private ILocalizationManager _loc = default!;
 
-    public override void Initialize()
-    {
-        SubscribeLocalEvent<ScentCleaningComponent, ScentCleaningExecuteEvent>(OnScentCleaningExecute);
-        SubscribeLocalEvent<ScentCleaningComponent, ScentCleaningDoAfterEvent>(OnScentCleaningDoAfter);
-    }
-
     /// <summary>Executes the "wash scents" verb via TryCleanScents.</summary>
+    [SubscribeLocalEvent]
     private void OnScentCleaningExecute(Entity<ScentCleaningComponent> cleaner, ref ScentCleaningExecuteEvent args)
     {
         TryCleanScents(cleaner.AsNullable(), args.User, (args.Target, null));
@@ -40,6 +35,7 @@ public sealed partial class ScentCleaningSystem : EntitySystem
     /// DoAfter finished: clear the target's temporary scents and apply temporary
     /// masking of the base scent. The event is directed at the cleaner (event target).
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnScentCleaningDoAfter(Entity<ScentCleaningComponent> ent, ref ScentCleaningDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled || args.Args.Target == null)

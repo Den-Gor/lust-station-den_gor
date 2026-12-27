@@ -41,12 +41,8 @@ public sealed partial class SmellSystem : EntitySystem
     [Dependency] private EntityQuery<ScentComponent> _scentQuery = default!;
 
 
-    public override void Initialize()
-    {
-        SubscribeLocalEvent<ScentComponent, SmellExecuteEvent>(OnSmellExecute);
-    }
-
     /// <summary>Executes the "smell" verb via TrySmell.</summary>
+    [SubscribeLocalEvent]
     private void OnSmellExecute(Entity<ScentComponent> target, ref SmellExecuteEvent args)
     {
         TrySmell(args.User, target.AsNullable());

@@ -40,22 +40,11 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
     /// </summary>
     private static readonly ReagentId _nicotineReagent = new("Nicotine", null);
 
-    public override void Initialize()
-    {
-        SubscribeLocalEvent<ScentEmitterComponent, GotEquippedEvent>(OnScentEmitterEquipped);
-        SubscribeLocalEvent<ScentEmitterComponent, GotEquippedHandEvent>(OnScentEmitterPickedUp);
-        SubscribeLocalEvent<ScentEmitterComponent, ImplantImplantedEvent>(OnScentEmitterImplanted);
-        SubscribeLocalEvent<ScentEmitterComponent, IgnitedEvent>(OnScentEmitterIgnited);
-        SubscribeLocalEvent<ScentComponent, DamageChangedEvent>(OnDamageChanged);
-        SubscribeLocalEvent<ScentOnAttackedComponent, AttackedEvent>(OnAttacked);
-        SubscribeAllEvent<ArousalStartedEvent>(OnArousalStarted);
-        SubscribeAllEvent<OrgasmPerformedEvent>(OnOrgasmPerformed);
-    }
-
     /// <summary>
     /// Scent-emitting item equipped into a clothing slot. Reacts to SpecificSlot
     /// (checks the required slot) and AnySlot modes. Hands mode is skipped here.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnScentEmitterEquipped(Entity<ScentEmitterComponent> ent, ref GotEquippedEvent args)
     {
         // курительные предметы пахнут только когда горят и это табак;
@@ -80,6 +69,7 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
     /// <summary>
     /// Adds a temporary arousal scent.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnArousalStarted(ArousalStartedEvent args)
     {
         AddTemporaryScent(args.Uid, ScentIds.Arousal, _cache.Config.ArousalScentDuration);
@@ -88,6 +78,7 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
     /// <summary>
     /// Adds a temporary orgasm scent.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnOrgasmPerformed(OrgasmPerformedEvent args)
     {
         AddTemporaryScent(args.User, ScentIds.Orgasm, _cache.Config.OrgasmScentDuration);
@@ -96,6 +87,7 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
     /// <summary>
     /// Picking up a scent-emitting item into a hand: fires for Hands and AnySlot modes.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnScentEmitterPickedUp(Entity<ScentEmitterComponent> ent, ref GotEquippedHandEvent args)
     {
         // курительные предметы пахнут только когда горят и это табак.
@@ -113,6 +105,7 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
     /// a temporary scent dose. The implanted device itself no longer emits:
     /// skin and the implant shell hide it.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnScentEmitterImplanted(Entity<ScentEmitterComponent> ent, ref ImplantImplantedEvent args)
     {
         AddTemporaryScent(args.Implanted, ent.Comp.Scent, ent.Comp.Duration);
@@ -123,6 +116,7 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
     /// bearer a smoke scent dose. Non-nicotine fillings (drugs etc.) are skipped:
     /// their smell comes from status effects when inhaled.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnScentEmitterIgnited(Entity<ScentEmitterComponent> ent, ref IgnitedEvent args)
     {
         if (!TryComp<SmokableComponent>(ent, out var smokable))
@@ -140,6 +134,7 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
     /// Checks incoming damage and adds three scents: blood (slashes and piercings),
     /// poison and bruises.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnDamageChanged(Entity<ScentComponent> ent, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased)
@@ -178,6 +173,7 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
     /// Repeated hits simply refresh the single scent's timer (AddTemporaryScent
     /// replaces instead of duplicating).
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnAttacked(Entity<ScentOnAttackedComponent> ent, ref AttackedEvent args)
     {
         if (!_mobState.IsCritical(ent.Owner))

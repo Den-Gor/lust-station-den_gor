@@ -27,8 +27,6 @@ public sealed partial class SmellPrototypeCacheSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
-
         RebuildProtoCache();
     }
 
@@ -37,6 +35,7 @@ public sealed partial class SmellPrototypeCacheSystem : EntitySystem
     /// StatusScentPrototype or SmellSystemConfigPrototype types were touched,
     /// so balance edits apply without a server restart.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (!args.ByType.ContainsKey(typeof(StatusScentPrototype))
