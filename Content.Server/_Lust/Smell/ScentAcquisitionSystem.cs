@@ -14,6 +14,8 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Smoking;
 using Content.Shared.Weapons.Melee.Events;
+using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -159,6 +161,15 @@ public sealed partial class ScentAcquisitionSystem : EntitySystem
 
         if (dict.TryGetValue("Poison", out var poison) && poison > _cache.Config.PoisonScentThreshold)
             AddTemporaryScent((ent.Owner, ent.Comp), ScentIds.Poison, _cache.Config.PoisonScentDuration);
+    }
+
+    /// <summary>
+    /// Добовляем запах от выстрела.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnGunShot(Entity<GunComponent> ent, ref GunShotEvent args)
+    {
+        AddTemporaryScent(args.User, ScentIds.Gunshot, _cache.Config.GunshotScentDuration);
     }
 
     /// <summary>

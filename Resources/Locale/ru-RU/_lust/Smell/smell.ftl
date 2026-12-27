@@ -1,6 +1,7 @@
 ﻿scent-temp-alcohol = неприятного перегара и алкоголя
 scent-temp-smoke = обжигающего ноздри горького табачного дыма
 scent-temp-gunpowder = едкого пороха и серы
+scent-temp-gunshot = едкого порохового дыма
 scent-temp-arousal = феромонов возбуждения
 scent-temp-arousal-attractive = пьянящих феромонов возбуждения
 scent-temp-arousal-plain = феромонов возбуждения

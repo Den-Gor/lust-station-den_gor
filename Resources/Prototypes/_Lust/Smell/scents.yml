@@ -17,6 +17,12 @@
   intensity: 0.95
 
 - type: scent
+  id: LustGunshot
+  description: scent-temp-gunshot
+  color: "#b83700"
+  intensity: 0.85
+
+- type: scent
   id: LustBlood
   description: scent-temp-blood
   color: "#8B0000"

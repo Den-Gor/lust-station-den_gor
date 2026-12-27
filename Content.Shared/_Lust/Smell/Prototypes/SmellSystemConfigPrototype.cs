@@ -62,6 +62,12 @@ public sealed partial class SmellSystemConfigPrototype : IPrototype
     public float ScentCleaningRange { get; private set; } = 1.5f;
 
     /// <summary>
+    /// Продолжительность запаха горелого пороха
+    /// </summary>
+    [DataField]
+    public TimeSpan GunshotScentDuration { get; private set; } = TimeSpan.FromSeconds(900);
+
+    /// <summary>
     /// Tooltip color shown while the target's base scent is masked by soap.
     /// </summary>
     [DataField]
