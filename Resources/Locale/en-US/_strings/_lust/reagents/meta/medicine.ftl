@@ -26,10 +26,10 @@ reagent-name-lust-genocillin = genocillin
 reagent-desc-lust-genocillin = Experimental gene inhibitor repairs cellular damage and weakly treats exhaustion. Overdose causes cellular damage and toxicity.
 
 reagent-name-lust-thyreostate = thyreostate
-reagent-desc-lust-thyreostate = Synthetic metabolic depressant. Seriously treats asphyxiation but slows movement. Overdose over 15 units worsens asphyxiation, causes blood loss, and slows movement further.
+reagent-desc-lust-thyreostate = A synthetic metabolic depressant. Treats asphyxiation and blood loss and reduces bleeding, but slows movement. At 10 units or more, it causes blood loss and slows movement further.
 
 reagent-name-lust-salicylicacid = salicylic acid
-reagent-desc-lust-salicylicacid = Powerful healing agent that restores bruises, cuts, and punctures. Accumulation of 25 units or more damages tissue instead of healing it.
+reagent-desc-lust-salicylicacid = A powerful healing agent that treats bruises, cuts, and punctures. It is especially effective against extensive physical injuries. Above 25 units, it begins to inflict 2 brute damage per cycle.
 
 reagent-name-lust-oxanderm = oxanderm
-reagent-desc-lust-oxanderm = Powerful healing agent that restores thermal, electrical, cold, and acid burns. Accumulation of 25 units or more causes thermal damage instead of healing.
+reagent-desc-lust-oxanderm = A powerful healing agent that treats thermal, electrical, acid, and cold damage. It is especially effective against extensive burn damage. At 25 units or more, it begins to inflict additional damage.

@@ -70,13 +70,14 @@
       - !type:HealthChange
         damage:
           types:
-            Asphyxiation: -3.5
+            Asphyxiation: -4
+            Bloodloss: -1.5
             Mangleness: 0.25
       - !type:ModifyBleed
-        amount: -2
+        amount: -1
       - !type:MovementSpeedModifier
-        walkSpeedModifier: 0.75
-        sprintSpeedModifier: 0.75
+        walkSpeedModifier: 0.9
+        sprintSpeedModifier: 0.9
       - !type:Electrocute
         electrocuteTime: 2
         probability: 0.02
@@ -84,14 +85,14 @@
         conditions:
         - !type:ReagentCondition
           reagent: LustThyreostate
-          min: 15
+          min: 10
         walkSpeedModifier: 0.4
         sprintSpeedModifier: 0.4
       - !type:HealthChange
         conditions:
         - !type:ReagentCondition
           reagent: LustThyreostate
-          min: 15
+          min: 10
         damage:
           types:
             Asphyxiation: 2.5
@@ -109,29 +110,61 @@
     Bloodstream:
       effects:
       - !type:HealthChange
+        damage: { types: { Blunt: -1, Slash: -1, Piercing: -1 } }
         conditions:
+        - !type:DamageGroupCondition
+          damageGroup: Brute
+          max: 25
         - !type:ReagentCondition
           reagent: LustSalicylicAcid
-          min: 25
-        damage:
-          types:
-            Blunt: 2
-            Slash: 2
-            Piercing: 2
+          max: 25
+
       - !type:HealthChange
+        damage: { types: { Blunt: -1.8, Slash: -1.8, Piercing: -1.8 } }
+        conditions:
+        - !type:DamageGroupCondition
+          damageGroup: Brute
+          min: 25.01
+          max: 50
+        - !type:ReagentCondition
+          reagent: LustSalicylicAcid
+          max: 25
+
+      - !type:HealthChange
+        damage: { types: { Blunt: -2.2, Slash: -2.2, Piercing: -2.2 } }
+        conditions:
+        - !type:DamageGroupCondition
+          damageGroup: Brute
+          min: 50.01
+          max: 75
+        - !type:ReagentCondition
+          reagent: LustSalicylicAcid
+          max: 25
+
+      - !type:HealthChange
+        damage: { types: { Blunt: -2.5, Slash: -2.5, Piercing: -2.5 } }
+        conditions:
+        - !type:DamageGroupCondition
+          damageGroup: Brute
+          min: 75.01
+        - !type:ReagentCondition
+          reagent: LustSalicylicAcid
+          max: 25
+
+      - !type:HealthChange
+        damage: { types: { Blunt: 0.67, Slash: 0.67, Piercing: 0.66 } }
         conditions:
         - !type:ReagentCondition
           reagent: LustSalicylicAcid
-          max: 24.9
-        damage:
-          types:
-            Blunt: -1
-            Slash: -1
-            Piercing: -1
+          min: 25.01
       - !type:HealthChange
         damage:
           types:
             Mangleness: 0.5
+        conditions:
+        - !type:ReagentCondition
+          reagent: LustSalicylicAcid
+          max: 25
 
 - type: reagent
   id: LustOxanderm
@@ -164,13 +197,60 @@
             Cold: 1
             Caustic: 1
       - !type:HealthChange
-        conditions:
-        - !type:ReagentCondition
-          reagent: LustOxanderm
-          max: 24.9
         damage:
           types:
             Heat: -1
             Shock: -1
             Cold: -1
             Caustic: -1
+        conditions:
+        - !type:DamageGroupCondition
+          damageGroup: Burn
+          max: 25
+        - !type:ReagentCondition
+          reagent: LustOxanderm
+          max: 24.99
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: -2
+            Shock: -2
+            Cold: -2
+            Caustic: -2
+        conditions:
+        - !type:DamageGroupCondition
+          damageGroup: Burn
+          min: 25.01
+          max: 50
+        - !type:ReagentCondition
+          reagent: LustOxanderm
+          max: 24.99
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: -2.4
+            Shock: -2.4
+            Cold: -2.4
+            Caustic: -2.4
+        conditions:
+        - !type:DamageGroupCondition
+          damageGroup: Burn
+          min: 50.01
+          max: 75
+        - !type:ReagentCondition
+          reagent: LustOxanderm
+          max: 24.99
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: -2.7
+            Shock: -2.7
+            Cold: -2.7
+            Caustic: -2.7
+        conditions:
+        - !type:DamageGroupCondition
+          damageGroup: Burn
+          min: 75.01
+        - !type:ReagentCondition
+          reagent: LustOxanderm
+          max: 24.99
